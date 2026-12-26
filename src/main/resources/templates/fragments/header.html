@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav class="site-nav" th:fragment="header">
+    <a class="brand" th:href="@{/workshops}">WorkshopHub</a>
+    <a th:href="@{/workshops}">Workshops</a>
+    <a sec:authorize="hasRole('USER')" th:href="@{/my-registrations}">My registrations</a>
+    <a sec:authorize="hasRole('INSTRUCTOR')" th:href="@{/my-workshops}">My workshops</a>
+    <span class="user-info" sec:authorize="isAuthenticated()">Logged in as: <b sec:authentication="name"></b>
+        <span sec:authorize="hasRole('ADMIN')">(ADMIN)</span><span sec:authorize="hasRole('INSTRUCTOR')">(INSTRUCTOR)</span><span sec:authorize="hasRole('USER')">(USER)</span>
+    </span>
+    <a sec:authorize="isAnonymous()" th:href="@{/login}">Log in</a>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"><button type="submit" class="btn-secondary">Log out</button></form>
+</nav>
+</body></html>
